@@ -1,0 +1,29 @@
+@'
+venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/.env
+**/node_modules/
+**/dist/
+.git/
+.gitignore
+Backend/data/creditcard.csv
+Backend/data/paysim.csv
+'@ | Set-Content .dockerignore
+
+@'
+.env
+venv/
+__pycache__/
+*.pyc
+data/creditcard.csv
+data/paysim.csv
+'@ | Set-Content Backend\.dockerignore
+
+@'
+.env
+node_modules/
+dist/
+.git/
+'@ | Set-Content frontend\.dockerignore

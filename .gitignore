@@ -1,0 +1,12 @@
+
+# Backend environment secrets
+Backend/.env
+.env
+
+# Large ML datasets
+Backend/data/creditcard.csv
+Backend/data/paysim.csv
+
+# Python cache
+__pycache__/
+*.py[cod]

@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nyx-bg: #F5F0E8;
+  --color-nyx-bg-secondary: #EAE1D4;
+  --color-nyx-card: #FFFDF9;
+  --color-nyx-dark: #30251E;
+  --color-nyx-chocolate: #211914;
+  --color-nyx-espresso: #49372B;
+  --color-nyx-champagne: #E9D8B8;
+  --color-nyx-gold: #C3A16A;
+  --color-nyx-bronze: #94734A;
+  --color-nyx-taupe: #B7A58D;
+  --color-nyx-secondary: #807568;
+  --color-nyx-border: #E5DCCE;
+  --color-nyx-success: #547B60;
+  --color-nyx-warning: #B58B4A;
+  --color-nyx-error: #A85E52;
+
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --nyx-bg: #F5F0E8;
+  --nyx-bg-secondary: #EAE1D4;
+  --nyx-card: #FFFDF9;
+  --nyx-sidebar: #FFFDF9;
+  --nyx-navbar: #211914;
+  --nyx-text: #30251E;
+  --nyx-text-muted: #807568;
+  --nyx-border: #E5DCCE;
+  --nyx-gold: #C3A16A;
+  --nyx-champagne: #E9D8B8;
+}
+
+[data-nyx-theme="parchment"] {
+  --nyx-bg: #EAE1D4;
+  --nyx-bg-secondary: #DFD3C2;
+  --nyx-card: #FAF6EE;
+  --nyx-sidebar: #FFFDF9;
+  --nyx-border: #D8CBB8;
+}
+
+[data-nyx-theme="champagne"] {
+  --nyx-bg: #F7F3EC;
+  --nyx-bg-secondary: #EFE7D9;
+  --nyx-card: #FFFFFF;
+  --nyx-sidebar: #FFFDF9;
+  --nyx-border: #E8DFD1;
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--nyx-bg);
+    color: var(--nyx-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  input,
+  select,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+}
+
+.nyx-card {
+  background-color: var(--nyx-card);
+  border: 1px solid var(--nyx-border);
+  box-shadow: 0 1px 2px rgba(33, 25, 20, 0.04), 0 8px 24px -16px rgba(33, 25, 20, 0.1);
+}
+
+.nyx-card-hover {
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.nyx-card-hover:hover {
+  transform: translateY(-1px);
+  border-color: #D7C6AD;
+  box-shadow: 0 4px 12px rgba(33, 25, 20, 0.06), 0 14px 28px -18px rgba(33, 25, 20, 0.16);
+}
+
+.nyx-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(229, 220, 206, 0.45) 25%,
+    rgba(233, 216, 184, 0.6) 50%,
+    rgba(229, 220, 206, 0.45) 75%
+  );
+  background-size: 200% 100%;
+  animation: nyx-shimmer 1.5s infinite ease-in-out;
+}
+
+.nyx-fade-in {
+  animation: nyx-fade 200ms ease-out both;
+}
+
+.nyx-modal-in {
+  animation: nyx-modal 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes nyx-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes nyx-fade {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes nyx-modal {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Subtle custom scrollbars matching NYX palette */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D5C8B5;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #B7A58D;
+}
